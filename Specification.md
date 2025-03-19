@@ -4,16 +4,30 @@
 
 # Use Cases
 ## Feature: Managing Projects
-Projects is the highest group of the reports. Projects are create automatically when the first test run report is uploaded.
+Projects are the highest group of the reports. Projects are create automatically when the first test run report is uploaded.
 
 **Rule:** Creating Projects
 
 **Scenario:** Creating new project automatically<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;**WHEN** Uploading report for 'Bold Ideas' project<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;**THEN** 'Bold Ideas' report should be created
+&nbsp;&nbsp;&nbsp;&nbsp;**Given** Uploading report for 'Bold Ideas' project<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;**Then** 'Bold Ideas' project should be created
 
 **Scenario:** Do not create new project<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;**GIVEN** 'Bold Ideas' project has report <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;**WHEN** Uploading report for 'Bold Ideas' project<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;**THEN** 'Bold Ideas' report should not be created again
+&nbsp;&nbsp;&nbsp;&nbsp;**Given** 'Bold Ideas' project has report<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;**When** Uploading report for 'Bold Ideas' project<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;**Then** 'Bold Ideas' project should not be created again
+
+## Feature: Managing Versions
+Versions are assigned to projects. It represents the different versions of the project.
+
+**Rule**: Creating Versions
+
+**Scenario:** Creating new version<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;**Given** Uploading report for 'Bold Ideas' project with version '1.3.1'<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;**Then** Version '1.3.1' should be created for 'Bold Ideas' project
+
+**Scenario:** Do not create new project<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;**Given** Report has already been uploaded to 'Bold Ideas' project with version '1.3.1'<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;**When** Uploading report for 'Bold Ideas' project with version '1.3.1'<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;**Then** Previous report of the version '1.3.1' of the 'Bold Ideas' project should be replaced
 
