@@ -1,5 +1,6 @@
 # Personas
-| Role      | Name   | Description                                                                                                             |
+| Role      | Name   | Description |
+|-|-|-|
 | Developer | "Marc" | Marc is a developer who develop his application using BDD approach. He wants to store the reports of his E2E test runs for his projects. |
 
 # Use Cases
